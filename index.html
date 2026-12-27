@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AMARO CAFÉ — منو</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --olive: #636D43; --olive-deep: #4a5233; --olive-soft: #7a8558;
+      --gold: #DEB558; --gold-soft: #e8c97a; --gold-deep: #c49a3c;
+      --cream: #f7f2e6; --ink: #2a2c22; --ink-muted: #5c604e;
+      --bg: #f4efe3; --bg-card: #fffcf5; --bg-elevated: #ebe5d6;
+      --text: var(--ink); --text-muted: var(--ink-muted);
+      --border: rgba(99, 109, 67, 0.22); --border-strong: rgba(99, 109, 67, 0.4);
+      --shadow: 0 4px 20px rgba(74, 82, 51, 0.1);
+      --shadow-hover: 0 10px 36px rgba(74, 82, 51, 0.16);
+      --price: var(--olive-deep); --placeholder-bg: #e5dfd0; --placeholder-icon: #9a9a82;
+      --header-bg: linear-gradient(165deg, #5a6440 0%, #3f4630 55%, #2e3324 100%);
+      --sticky-bg: rgba(244, 239, 227, 0.94);
+      --pattern-color: rgba(99, 109, 67, 0.06); --pattern-gold: rgba(222, 181, 88, 0.08);
+      --ornament: var(--gold-deep);
+      --fade-from: #2e3324; --fade-mid: #8a9068; --fade-to: #f4efe3;
+      --link: var(--olive); --link-hover: var(--gold-deep);
+    }
+    [data-theme="dark"] {
+      --bg: #161812; --bg-card: #22251c; --bg-elevated: #2a2e24;
+      --text: #f0ebe0; --text-muted: #a8ad98;
+      --border: rgba(222, 181, 88, 0.14); --border-strong: rgba(222, 181, 88, 0.32);
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.4); --shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.5);
+      --price: var(--gold); --placeholder-bg: #2e3228; --placeholder-icon: #6a6e5a;
+      --header-bg: linear-gradient(165deg, #2e3324 0%, #1e2118 60%, #141610 100%);
+      --sticky-bg: rgba(22, 24, 18, 0.95);
+      --pattern-color: rgba(222, 181, 88, 0.04); --pattern-gold: rgba(99, 109, 67, 0.08);
+      --ornament: var(--gold);
+      --fade-from: #141610; --fade-mid: #3d4330; --fade-to: #161812;
+      --link: var(--gold); --link-hover: var(--gold-soft);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Vazirmatn', system-ui, sans-serif;
+      background-color: var(--bg); color: var(--text); line-height: 1.65; min-height: 100vh;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+    .corner-controls { position: fixed; top: 0.85rem; z-index: 200; display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .corner-controls.theme-side { left: 0.85rem; right: auto; }
+    .corner-controls.lang-side { right: 0.85rem; left: auto; }
+    [dir="ltr"] .corner-controls.theme-side { left: auto; right: 0.85rem; }
+    [dir="ltr"] .corner-controls.lang-side { right: auto; left: 0.85rem; }
+    .corner-btn {
+      font-family: inherit; font-size: 0.72rem; font-weight: 500;
+      padding: 0.4rem 0.75rem; border-radius: 999px;
+      border: 1px solid rgba(222, 181, 88, 0.45);
+      background: rgba(30, 33, 24, 0.55); color: #f0ebe0; cursor: pointer;
+      transition: all 0.25s ease; display: inline-flex; align-items: center; gap: 0.3rem;
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    }
+    .corner-btn:hover { border-color: var(--gold); background: rgba(99, 109, 67, 0.75); color: #fff; }
+    .corner-btn.active { background: var(--gold); color: #1a1c14; border-color: var(--gold); font-weight: 600; }
+    [data-theme="dark"] .corner-btn { background: rgba(40, 44, 32, 0.7); border-color: rgba(222, 181, 88, 0.35); }
+    [data-theme="dark"] .corner-btn.active { background: var(--gold); color: #161812; }
+    .header {
+      position: relative; z-index: 1; background: var(--header-bg); color: #f7f2e6;
+      padding: 3.25rem 1.25rem 0; text-align: center; overflow: hidden;
+    }
+    .header-frame {
+      position: relative; max-width: 680px; margin: 0 auto;
+      padding: 1.5rem 1.25rem; border: 1px solid rgba(222, 181, 88, 0.35);
+      box-shadow: inset 0 0 0 4px rgba(222, 181, 88, 0.08);
+    }
+    .logo-wrap {
+      width: 128px; height: 128px; margin: 0 auto 1.1rem; border-radius: 50%;
+      background: rgba(0,0,0,0.15); border: 2px solid var(--gold);
+      box-shadow: 0 0 0 5px rgba(222, 181, 88, 0.12), 0 0 0 8px rgba(0,0,0,0.1), 0 10px 28px rgba(0,0,0,0.3);
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .logo-wrap svg { width: 92%; height: 92%; display: block; }
+    .brand-name {
+      font-family: 'Playfair Display', serif; font-size: clamp(1.85rem, 5.5vw, 2.55rem);
+      font-weight: 700; letter-spacing: 0.18em; color: var(--gold);
+      text-shadow: 0 2px 12px rgba(0,0,0,0.25); margin-bottom: 0.2rem;
+    }
+    .brand-sub { font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-style: italic; letter-spacing: 0.12em; opacity: 0.9; }
+    .color-fade {
+      position: relative; z-index: 2; height: 72px;
+      background: linear-gradient(180deg, var(--fade-from) 0%, var(--fade-mid) 38%, var(--gold) 52%, var(--fade-mid) 68%, var(--fade-to) 100%);
+      pointer-events: none;
+    }
+    .sticky-bar {
+      position: sticky; top: 0; z-index: 100; background: var(--sticky-bg);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border); box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+    .cat-nav-wrap { padding: 0.7rem 0; }
+    .cat-nav {
+      display: flex; gap: 0.55rem; overflow-x: auto; padding: 0 1rem;
+      max-width: 920px; margin: 0 auto; scrollbar-width: thin; scrollbar-color: var(--gold) transparent;
+    }
+    .cat-nav::-webkit-scrollbar { height: 3px; }
+    .cat-nav::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+    .cat-pill {
+      flex-shrink: 0; font-family: 'Vazirmatn', sans-serif; font-size: 0.8rem; font-weight: 500;
+      padding: 0.6rem 1.25rem; border-radius: 999px; border: 1.5px solid var(--border-strong);
+      background: var(--bg-card); color: var(--text-muted); cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); white-space: nowrap;
+      text-decoration: none; position: relative; letter-spacing: 0.02em; overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+    .cat-pill:hover { color: var(--text); border-color: var(--gold); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(222, 181, 88, 0.22); }
+    .cat-pill.active {
+      background: linear-gradient(135deg, var(--olive) 0%, var(--olive-deep) 100%);
+      color: var(--gold); border-color: var(--gold); font-weight: 600;
+      box-shadow: 0 4px 16px rgba(99, 109, 67, 0.4), 0 0 0 3px rgba(222, 181, 88, 0.15);
+      transform: translateY(-1px); padding-inline-end: 1.55rem;
+    }
+    .cat-pill.active::after {
+      content: ''; position: absolute; top: 50%; right: 0.6rem; width: 5px; height: 5px;
+      border-radius: 50%; background: var(--gold); transform: translateY(-50%);
+      box-shadow: 0 0 8px var(--gold);
+    }
+    [dir="ltr"] .cat-pill.active::after { right: auto; left: 0.6rem; }
+    [data-theme="dark"] .cat-pill { background: var(--bg-elevated); border-color: rgba(222, 181, 88, 0.25); }
+    [data-theme="dark"] .cat-pill.active {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-deep) 100%);
+      color: #1a1c14; border-color: var(--gold-soft);
+      box-shadow: 0 4px 16px rgba(222, 181, 88, 0.35), 0 0 0 3px rgba(222, 181, 88, 0.12);
+    }
+    .main { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; padding: 1.5rem 1.15rem 4rem; }
+    .section { margin-bottom: 2.5rem; scroll-margin-top: 4.5rem; }
+    .section-header {
+      display: flex; align-items: baseline; gap: 0.85rem; margin-bottom: 1.15rem;
+      padding-bottom: 0.7rem; position: relative;
+    }
+    .section-header::before { content: ''; position: absolute; bottom: 0; right: 0; left: 0; height: 1px; background: var(--border-strong); }
+    .section-header::after { content: ''; position: absolute; bottom: -0.5px; right: 0; width: 72px; height: 2px; background: var(--gold); }
+    [dir="ltr"] .section-header::after { right: auto; left: 0; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 600; color: var(--olive); }
+    [data-theme="dark"] .section-title { color: var(--gold); }
+    .section-title-en { font-family: 'Cormorant Garamond', serif; font-size: 0.85rem; font-style: italic; color: var(--text-muted); }
+    .menu-list { display: flex; flex-direction: column; gap: 0.55rem; }
+    .menu-item {
+      display: grid; grid-template-columns: 70px 1fr auto; gap: 0.85rem; align-items: center;
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 4px;
+      padding: 0.65rem 1rem 0.65rem 0.65rem; box-shadow: var(--shadow);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      position: relative;
+    }
+    .menu-item:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); border-color: rgba(222, 181, 88, 0.45); }
+    [dir="ltr"] .menu-item { padding: 0.65rem 0.65rem 0.65rem 1rem; }
+    .item-img {
+      width: 70px; height: 70px; border-radius: 3px; overflow: hidden;
+      background: var(--placeholder-bg); display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; border: 1px solid var(--border); position: relative;
+    }
+    .item-img img { width: 100%; height: 100%; object-fit: cover; display: none; }
+    .item-img.has-image img { display: block; }
+    .item-img.has-image .placeholder { display: none; }
+    .item-img .placeholder {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 0.12rem; color: var(--placeholder-icon); font-size: 0.62rem; text-align: center; padding: 0.2rem;
+    }
+    .item-img .placeholder svg { width: 20px; height: 20px; opacity: 0.65; }
+    .item-info { min-width: 0; }
+    .item-name { font-weight: 600; font-size: 0.95rem; color: var(--text); line-height: 1.35; }
+    .item-name-en { font-family: 'Cormorant Garamond', serif; font-size: 0.8rem; font-style: italic; color: var(--text-muted); }
+    .item-price { font-weight: 600; font-size: 0.88rem; color: var(--price); white-space: nowrap; text-align: left; direction: ltr; }
+    [dir="ltr"] .item-price { text-align: right; }
+    .item-price .currency { font-size: 0.68rem; font-weight: 400; opacity: 0.75; margin-right: 0.12rem; }
+    .footer {
+      position: relative; z-index: 1; background: var(--bg-elevated);
+      border-top: 1px solid var(--border); padding: 2.5rem 1.25rem 1.5rem;
+      color: var(--text-muted); font-size: 0.82rem;
+    }
+    .footer-inner { max-width: 920px; margin: 0 auto; }
+    .footer-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; padding-bottom: 1.75rem; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+    .footer-col h3 { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--olive); margin-bottom: 0.9rem; display: flex; align-items: center; gap: 0.5rem; }
+    [data-theme="dark"] .footer-col h3 { color: var(--gold); }
+    .footer-list { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+    .footer-list li { display: flex; align-items: flex-start; gap: 0.55rem; line-height: 1.6; }
+    .footer-list li .ico { flex-shrink: 0; width: 18px; height: 18px; margin-top: 0.15rem; color: var(--gold-deep); }
+    [data-theme="dark"] .footer-list li .ico { color: var(--gold); }
+    .footer-list li .ico svg { width: 100%; height: 100%; display: block; }
+    .footer-link { color: var(--link); text-decoration: none; font-weight: 600; border-bottom: 1px dashed rgba(99, 109, 67, 0.45); }
+    .footer-link:hover { color: var(--link-hover); border-bottom-style: solid; }
+    .footer-address { color: var(--text-muted); font-size: 0.8rem; }
+    .footer-sublabel { display: inline-block; font-size: 0.7rem; color: var(--text-muted); opacity: 0.8; margin-inline-end: 0.25rem; }
+    .footer-brand-block { text-align: center; padding-bottom: 1.75rem; border-bottom: 1px solid var(--border); margin-bottom: 1.25rem; }
+    .footer-ornament { display: flex; align-items: center; justify-content: center; gap: 0.6rem; margin-bottom: 0.75rem; color: var(--ornament); opacity: 0.6; }
+    .footer-ornament .line { width: 40px; height: 1px; background: currentColor; }
+    .footer-brand { font-family: 'Playfair Display', serif; color: var(--olive); font-size: 1.15rem; letter-spacing: 0.16em; margin-bottom: 0.35rem; }
+    [data-theme="dark"] .footer-brand { color: var(--gold); }
+    .footer-tagline { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.92rem; color: var(--text-muted); }
+    .footer-credit { text-align: center; font-size: 0.75rem; color: var(--text-muted); }
+    .footer-credit strong { color: var(--link); font-weight: 600; }
+    .footer-credit a { color: var(--link); text-decoration: none; border-bottom: 1px dashed rgba(99, 109, 67, 0.4); }
+    @media (max-width: 520px) {
+      .corner-controls { top: 0.55rem; gap: 0.3rem; }
+      .corner-controls.theme-side { left: 0.5rem; }
+      .corner-controls.lang-side { right: 0.5rem; }
+      [dir="ltr"] .corner-controls.theme-side { left: auto; right: 0.5rem; }
+      [dir="ltr"] .corner-controls.lang-side { right: auto; left: 0.5rem; }
+      .corner-btn { font-size: 0.65rem; padding: 0.35rem 0.55rem; }
+      .menu-item { grid-template-columns: 58px 1fr; grid-template-rows: auto auto; gap: 0.45rem 0.7rem; padding: 0.55rem; }
+      .item-img { width: 58px; height: 58px; grid-row: 1 / 3; }
+      .item-price { grid-column: 2; text-align: right; font-size: 0.8rem; }
+      [dir="ltr"] .item-price { text-align: left; }
+      .logo-wrap { width: 104px; height: 104px; }
+      .footer-cols { grid-template-columns: 1fr; gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="corner-controls theme-side">
+    <button class="corner-btn active" data-theme-set="light" type="button"><span data-fa="روشن" data-en="Light">روشن</span></button>
+    <button class="corner-btn" data-theme-set="dark" type="button"><span data-fa="تاریک" data-en="Dark">تاریک</span></button>
+  </div>
+  <div class="corner-controls lang-side">
+    <button class="corner-btn active" data-lang="fa" type="button">فارسی</button>
+    <button class="corner-btn" data-lang="en" type="button">EN</button>
+  </div>
+
+  <header class="header">
+    <div class="header-frame">
+      <div class="logo-wrap">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="CAFE AMARO Logo">
+          <rect width="200" height="200" rx="24" fill="#636D43"/>
+          <circle cx="100" cy="100" r="86" fill="none" stroke="#DEB558" stroke-width="7"
+                  stroke-dasharray="520 20" stroke-linecap="round" transform="rotate(-45 100 100)"/>
+          <text x="100" y="92" text-anchor="middle"
+                font-family="Playfair Display, Georgia, serif" font-size="34" font-weight="700"
+                fill="#DEB558" letter-spacing="3">CAFE</text>
+          <text x="100" y="134" text-anchor="middle"
+                font-family="Playfair Display, Georgia, serif" font-size="34" font-weight="700"
+                fill="#DEB558" letter-spacing="3">AMARO</text>
+        </svg>
+      </div>
+      <h1 class="brand-name">AMARO CAFÉ</h1>
+      <p class="brand-sub" data-fa="کافه آمـارو  ·  طعم کلاسیک ایتالیا" data-en="Classic Italian Spirit · Coffee Culture">کافه آمـارو  ·  طعم کلاسیک ایتالیا</p>
+    </div>
+  </header>
+
+  <div class="color-fade" aria-hidden="true"></div>
+
+  <div class="sticky-bar">
+    <div class="cat-nav-wrap">
+      <nav class="cat-nav" id="catNav" aria-label="دسته‌بندی منو"></nav>
+    </div>
+  </div>
+
+  <main class="main" id="menuRoot"></main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h3 data-fa="راه‌های ارتباطی" data-en="Contact Us">راه‌های ارتباطی</h3>
+          <ul class="footer-list">
+            <li>
+              <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+              <span><span class="footer-sublabel">اینستاگرام کافه آمارو:</span>
+              <a class="footer-link" href="https://www.instagram.com/cafe__amaro?lqvp=MXJ5cHQ4bHMxOXZtcg" target="_blank" rel="noopener noreferrer">cafe__amaro@</a></span>
+            </li>
+            <li>
+              <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+              <span><span class="footer-sublabel">شماره تماس کافه آمارو:</span>
+              <a class="footer-link" href="tel:+989120000000" dir="ltr">۰۹۱۲ ۰۰۰ ۰۰۰۰</a></span>
+            </li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 data-fa="دسترسی" data-en="Location">دسترسی</h3>
+          <ul class="footer-list">
+            <li>
+              <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+              <span class="footer-address">خیابان ولیعصر، جنب پاساژ تخت جمشید</span>
+            </li>
+            <li>
+              <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg></span>
+              <span><span class="footer-sublabel">مسیریاب:</span>
+              <a class="footer-link" href="https://maps.app.goo.gl/Ueafo2ks4KguzNC76?g_st=ic" target="_blank" rel="noopener noreferrer">گوگل مپ</a></span>
+            </li>
+            <li>
+              <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg></span>
+              <span><span class="footer-sublabel">مسیریاب:</span>
+              <a class="footer-link" href="https://nshn.ir/7bSOKXpB4J6B" target="_blank" rel="noopener noreferrer">نشان</a></span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-brand-block">
+        <div class="footer-ornament">
+          <span class="line"></span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C9.5 6 6 8.5 6 12a6 6 0 0 0 12 0c0-3.5-3.5-6-6-10z"/></svg>
+          <span class="line"></span>
+        </div>
+        <div class="footer-brand">AMARO CAFÉ</div>
+        <p class="footer-tagline">با عشق سرو می‌شود  ·  Buon Appetito</p>
+      </div>
+      <div class="footer-credit">
+        ساخته شده توسط <strong>محمد حسین طاهری</strong> |
+        <a href="tel:+989169671445" dir="ltr">09169671445</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ═══════════════════════════════════════════════════════════
+       روش ساده: عکس‌ها را با نام 1.webp تا 11.webp
+       در همان پوشه index.html ذخیره کنید.
+       فقط برای تغییر عکس، شماره را عوض کنید.
+       ═══════════════════════════════════════════════════════════ */
+    const MENU = [
+      {
+        id: "hot",
+        titleFa: "نوشیدنی گرم",
+        titleEn: "Hot Drinks",
+        items: [
+          { fa:"اسپرسو", en:"Espresso", price:"۲۳۸٬۸۰۰", img:"images/E" },
+          { fa:"اسپرسو ماکیاتو", en:"Espresso Macchiato", price:"۲۴۸٬۸۰۰", img:"10.webp" },
+          { fa:"اسپرسو کان‌پانا", en:"Espresso Con Panna", price:"۲۴۸٬۸۰۰", img:"7.webp" },
+          { fa:"اسپرسو آفوگاتو", en:"Espresso Affogato", price:"۲۷۸٬۸۰۰", img:"8.webp" },
+          { fa:"قهوه دمی", en:"Daily Brew", price:"۲۸۸٬۸۰۰", img:"2.webp" },
+          { fa:"آمریکانو", en:"Americano", price:"۲۴۸٬۸۰۰", img:"6.webp" },
+          { fa:"کافه لاته", en:"Latte", price:"۲۸۸٬۸۰۰","image": "data:image/webp;base64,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"},
+          { fa:"کپوچینو", en:"Cappuccino", price:"۲۸۸٬۸۰۰", img:"3.webp" },
+          { fa:"کارامل ماکیاتو", en:"Caramel Macchiato", price:"۳۵۸٬۸۰۰", img:"4.webp" },
+          { fa:"کورتادو", en:"Cortado", price:"۳۵۸٬۸۰۰", img:"11.webp" },
+          { fa:"کافه موکا", en:"Mocha", price:"۳۵۸٬۸۰۰", img:"5.webp" }
+        ]
+      },
+      { id: "cold", titleFa: "نوشیدنی سرد", titleEn: "Cold Drinks", items: [
+        { fa:"آمریکانو سرد", en:"Iced Americano", price:"۲۴۸٬۸۰۰", img:"" },
+        { fa:"فیزی آمریکانو", en:"Fizzy Americano", price:"۳۸۸٬۸۰۰", img:"" },
+        { fa:"کافه لاته سرد", en:"Iced Latte", price:"۲۸۸٬۸۰۰", img:"" },
+        { fa:"کافه موکا سرد", en:"Iced Mocha", price:"۳۵۸٬۸۰۰", img:"" },
+        { fa:"کارامل ماکیاتو سرد", en:"Iced Caramel Macchiato", price:"۳۵۸٬۸۰۰", img:"" },
+        { fa:"کپوچینو سرد", en:"Iced Cappuccino", price:"۲۸۸٬۸۰۰", img:"" },
+        { fa:"شکلات سرد", en:"Iced Chocolate", price:"۲۸۸٬۸۰۰", img:"" }
+      ]},
+      { id: "matcha", titleFa: "ماچا و هوجیچا", titleEn: "Matcha & Hojicha", items: [
+        { fa:"چای ماچا", en:"Matcha Tea", price:"۳۳۸٬۸۰۰", img:"" },
+        { fa:"ماچا لاته", en:"Matcha Latte", price:"۳۶۸٬۸۰۰", img:"" },
+        { fa:"ماچا لاته سرد", en:"Iced Matcha Latte", price:"۳۶۸٬۸۰۰", img:"" }
+      ]},
+      { id: "healthy", titleFa: "منوی سلامت", titleEn: "Healthy", items: [
+        { fa:"اسموتی آووکادو", en:"Avocado Smoothie", price:"۷۴۸٬۸۰۰", img:"" },
+        { fa:"اسموتی آووکادو کاکائو", en:"Avocado Cocoa Smoothie", price:"۷۴۸٬۸۰۰", img:"" },
+        { fa:"اسموتی سلامت", en:"Wellness Smoothie", price:"۵۲۸٬۰۰۰", img:"" },
+        { fa:"پروتئین کافی", en:"Protein Coffee", price:"۶۸۸٬۸۰۰", img:"" }
+      ]},
+      { id: "brew", titleFa: "قهوه دمی", titleEn: "Brew Bar", items: [
+        { fa:"وی ۶۰ کاستاریکا", en:"V60 Costa Rica", price:"۴۴۸٬۸۰۰", img:"" },
+        { fa:"وی ۶۰ لاویا", en:"V60 La Villa", price:"۴۴۸٬۸۰۰", img:"" }
+      ]},
+      { id: "tea", titleFa: "چای و دمنوش", titleEn: "Tea & Herbal", items: [
+        { fa:"چای لاهیجان", en:"Lahijan Tea", price:"۱۶۸٬۸۰۰", img:"" },
+        { fa:"چای سیاه", en:"Black Tea", price:"۱۶۸٬۸۰۰", img:"" },
+        { fa:"چای سبز", en:"Green Tea", price:"۱۶۸٬۸۰۰", img:"" },
+        { fa:"دمنوش ذن گاردن", en:"Zen Garden", price:"۲۴۸٬۸۰۰", img:"" },
+        { fa:"دمنوش هیبیسکوس", en:"Berry Hibiscus Sip", price:"۲۴۸٬۸۰۰", img:"" }
+      ]},
+      { id: "cakes", titleFa: "کیک‌ها", titleEn: "Cakes", items: [
+        { fa:"کراسان ساده", en:"Croissant", price:"۲۲۵٬۸۰۰", img:"" },
+        { fa:"پن شکلاتی", en:"Pain au Chocolat", price:"۲۴۵٬۸۰۰", img:"" },
+        { fa:"گاتا", en:"Gata", price:"۲۲۵٬۸۰۰", img:"" },
+        { fa:"دنیش کرم شیر", en:"Danish", price:"۱۲۸٬۸۰۰", img:"" },
+        { fa:"چاکلت توئیست", en:"Chocolate Twist", price:"۲۴۸٬۸۰۰", img:"" }
+      ]}
+    ];
+
+    const state = {
+      lang: localStorage.getItem("amaro-lang") || "fa",
+      theme: localStorage.getItem("amaro-theme") || "light"
+    };
+    const $ = (s) => document.querySelector(s);
+    function toEnglishDigits(str){ const fa="۰۱۲۳۴۵۶۷۸۹"; return String(str).replace(/[۰-۹]/g, d=>fa.indexOf(d)); }
+
+    function applyTheme(){
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.querySelectorAll("[data-theme-set]").forEach(b => b.classList.toggle("active", b.dataset.themeSet === state.theme));
+      localStorage.setItem("amaro-theme", state.theme);
+    }
+    function applyLang(){
+      const fa = state.lang === "fa";
+      document.documentElement.lang = fa ? "fa" : "en";
+      document.documentElement.dir  = fa ? "rtl" : "ltr";
+      document.querySelectorAll("[data-lang]").forEach(b => b.classList.toggle("active", b.dataset.lang === state.lang));
+      document.querySelectorAll("[data-fa][data-en]").forEach(el => el.textContent = fa ? el.dataset.fa : el.dataset.en);
+      localStorage.setItem("amaro-lang", state.lang);
+    }
+
+    function renderMenu(){
+      const fa = state.lang === "fa";
+      const root = $("#menuRoot");
+      root.innerHTML = "";
+
+      MENU.forEach(cat => {
+        const section = document.createElement("section");
+        section.className = "section";
+        section.id = "cat-" + cat.id;
+        const header = document.createElement("div");
+        header.className = "section-header";
+        header.innerHTML = `<h2 class="section-title">${fa ? cat.titleFa : cat.titleEn}</h2>
+                            <span class="section-title-en">${fa ? cat.titleEn : cat.titleFa}</span>`;
+        section.appendChild(header);
+        const list = document.createElement("div");
+        list.className = "menu-list";
+
+        cat.items.forEach(item => {
+          const row = document.createElement("div");
+          row.className = "menu-item";
+
+          const imgBox = document.createElement("div");
+          imgBox.className = "item-img";
+          imgBox.innerHTML = `<div class="placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="5" width="18" height="14" rx="2"/>
+              <circle cx="8.5" cy="10.5" r="1.5"/>
+              <path d="M21 15l-5-5L5 21"/>
+            </svg>
+            <span>${fa ? "عکس" : "Image"}</span></div>`;
+
+          if (item.img && item.img.trim() !== "") {
+            const img = document.createElement("img");
+            img.src = item.img;
+            img.alt = fa ? item.fa : item.en;
+            img.loading = "lazy";
+            img.onload = () => imgBox.classList.add("has-image");
+            img.onerror = () => { img.remove(); };
+            imgBox.appendChild(img);
+          }
+
+          const info = document.createElement("div");
+          info.className = "item-info";
+          info.innerHTML = `<div class="item-name">${fa ? item.fa : item.en}</div>
+                            <div class="item-name-en">${fa ? item.en : item.fa}</div>`;
+
+          const price = document.createElement("div");
+          price.className = "item-price";
+          price.innerHTML = fa
+            ? `${item.price} <span class="currency">تومان</span>`
+            : `${toEnglishDigits(item.price)} <span class="currency">IRT</span>`;
+
+          row.append(imgBox, info, price);
+          list.appendChild(row);
+        });
+
+        section.appendChild(list);
+        root.appendChild(section);
+      });
+
+      renderCatNav();
+    }
+
+    function renderCatNav(){
+      const fa = state.lang === "fa";
+      const nav = $("#catNav"); nav.innerHTML = "";
+      MENU.forEach((cat, idx) => {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "cat-pill" + (idx === 0 ? " active" : "");
+        pill.dataset.target = "cat-" + cat.id;
+        pill.innerHTML = `<span>${fa ? cat.titleFa : cat.titleEn}</span>`;
+        pill.addEventListener("click", () => {
+          document.querySelectorAll(".cat-pill").forEach(p => p.classList.remove("active"));
+          pill.classList.add("active");
+          document.getElementById("cat-" + cat.id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        nav.appendChild(pill);
+      });
+    }
+
+    document.querySelectorAll("[data-theme-set]").forEach(b => b.addEventListener("click", () => { state.theme = b.dataset.themeSet; applyTheme(); }));
+    document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => { state.lang = b.dataset.lang; applyLang(); renderMenu(); }));
+
+    applyTheme();
+    applyLang();
+    renderMenu();
+  </script>
+</body>
+</html>
